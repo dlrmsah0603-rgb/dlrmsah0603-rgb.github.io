@@ -43,7 +43,7 @@ tank → kick → know → wheel → land → dream → mother → robot → tan
 > 만약 주어진 단어들로 탈락자가 생기지 않는다면, [0, 0]을 return 해주세요.
 <br>
 
-#code
+# code
 ```cpp
 #include <string>
 #include <vector>
