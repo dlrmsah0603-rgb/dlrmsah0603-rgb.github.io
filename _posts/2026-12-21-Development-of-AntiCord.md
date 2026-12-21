@@ -1,5 +1,5 @@
 ---
-title: AntiCord 개발기 (Discord용 Antigravity 알림/응답 봇)
+title: "AntiCord 개발기 (Discord용 Antigravity 알림/응답 봇)"
 date: 2026-12-21 18:00:00 +0900
 categories: [Projects, AntiCord]
 tags: [Antigravity, Discord bot]
