@@ -1,6 +1,6 @@
 ---
 title: Flutter 생산성 앱 개발기
-date: 2026-12-21 18:10:00 +0900
+date: 2026-12-22 18:10:00 +0900
 categories: [Projects, Bygo]
 tags: [app, flutter]
 ---
