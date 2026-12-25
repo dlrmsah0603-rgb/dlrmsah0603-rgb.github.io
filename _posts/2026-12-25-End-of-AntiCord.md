@@ -1,5 +1,5 @@
 ---
-title: [AntiCord] 개발 종료 회고
+title: "[AntiCord] 개발 종료 회고"
 date: 2026-12-25 23:08:00 +0900
 categories: [Projects, AntiCord]
 tags: [development, discord-bot, Antigravity]
