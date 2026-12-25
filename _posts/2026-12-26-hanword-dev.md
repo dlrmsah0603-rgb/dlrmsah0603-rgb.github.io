@@ -1,6 +1,6 @@
 ---
 title: "[hanwordcraft] 2026-12-26 개발일지 (v1.0.0 릴리스·native-skia 최적화·고급 편집 UI·그림 선택/리사이즈·HWP 새 문서 타일)"
-date: 2026-12-26 02:20:00 +0900
+date: 2026-12-26 02:24:00 +0900
 categories: [Projects, hanwordcraft]
 tags: [hanwordcraft, WordCraft, Rust, egui, HWP, HWPX, rhwp, 개발일지]
 ---
@@ -66,6 +66,4 @@ HWP/HWPX 네이티브 편집 모드의 성능 최적화와 핵심 편집 UI 확�
 
 ## 4. 다음 할 일 / 알려진 제한 사항
 
-- WebAssembly(`wasm32`) 빌드에는 HWP/HWPX 네이티브 로더/에디터가 포함되지 않습니다.
 - 찾기/바꾸기는 대소문자 구분만 지원하며(정규식·와일드카드·전체 강조 미지원), 검색 범위는 본문과 1단 표 셀입니다.
-- `develop` 원격 푸시 및 GitHub Actions의 `rhwp_original` checkout(`.gitmodules`) 차단 해소가 남아 있습니다.
