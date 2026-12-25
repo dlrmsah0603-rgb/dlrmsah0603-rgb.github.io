@@ -20,6 +20,10 @@ tags: [development, discord-bot, Antigravity]
 
 노션 문서도 *"프로젝트 마무리"*로 닫고, 블로그 개발기 초안까지 뽑아뒀다.
 
+> 이용 로그
+
+<img width="353" height="738" alt="image" src="https://github.com/user-attachments/assets/64c1ca28-19ea-4918-ba71-c57147ee8ea7" />
+
 그리고 같은 날, **Google이 공식 Antigravity 모바일 앱(Android/iOS)을 출시했다.**
 
 ---
