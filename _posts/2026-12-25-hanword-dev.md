@@ -49,12 +49,3 @@ tags: [hanwordcraft, WordCraft, Rust, egui, HWP, HWPX, rhwp, 개발일지]
 | 릴리스 빌드 (`target/release/hanwordcraft.exe`) | 성공 (`256,192,000` bytes) |
 | GUI 수동 E2E 및 `HANWORDCRAFT_HWP_PERF=1` 실측 | 미실행 |
 
----
-
-## 4. 남은 과제
-
-- [ ] `develop` 브랜치 커밋(`ca15c7df8`) 원격 `push`
-- [ ] GitHub Actions의 `rhwp_original` checkout(`.gitmodules`) 차단 해소
-- [ ] `HANWORDCRAFT_HWP_PERF=1` 실측 결과를 바탕으로 dirty-region / 직접 래스터화 방향 결정
-- [ ] 표 행/열 편집, 다중 문단 드래그 선택 등 고급 편집 UI 확장
-- [ ] 리팩터링 이후 나머지 `hwp_editor` 테스트 8건 재실행 및 실제 GUI 수동 E2E 확인
