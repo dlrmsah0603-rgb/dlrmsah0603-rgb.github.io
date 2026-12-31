@@ -1,20 +1,21 @@
 ---
-title: "[hanwordcraft] 2026-12-31 개발일지 (P0 버그 5건 수정·resvg 분리·듀얼 H+W 앱 아이콘·Word→HWP 직접 변환·1클릭 모드 전환)"
-date: 2026-12-31 11:00:00 +0900
+title: "[hanwordcraft] 2026-12-31 개발일지 (han-v1.2.0 · P0 버그 5건·Word→HWP 직접 변환·1클릭 전환·upstream/main 병합)"
+date: 2026-12-31 15:10:00 +0900
 categories: [Projects, hanwordcraft]
 tags: [hanwordcraft, WordCraft, Rust, egui, HWP, HWPX, rhwp, 개발일지]
 ---
 
-# [hanwordcraft] 2026-12-31 개발일지 (P0 버그 5건 수정·resvg 분리·듀얼 H+W 앱 아이콘·Word→HWP 직접 변환·1클릭 모드 전환)
+# [hanwordcraft] 2026-12-31 개발일지 (han-v1.2.0 · P0 버그 5건·Word→HWP 직접 변환·1클릭 전환·upstream/main 병합)
 
 ## 1. 오늘의 작업
 
-`hanwordcraft` 전체 아키텍처 점검과 **P0 버그 5건** 수정, 레거시 `resvg`/`usvg` 분리, **듀얼(`H`+`W`) 앱 아이콘** 교체에 이어, **Word → HWP/HWPX 직접 IR 역변환기**와 리본 상단 **1클릭 `HWP Editor` 모드 전환**까지 구현하고 `craft-i18n` 38개 언어 카탈로그가 포함된 릴리스 바이너리를 빌드했습니다 (로컬 `develop` @ `cde943a96`).
+`hanwordcraft` 전체 아키텍처 점검과 **P0 버그 5건** 수정, 레거시 `resvg`/`usvg` 분리, **듀얼(`H`+`W`) 앱 아이콘** 교체, **Word → HWP/HWPX 직접 IR 역변환기** 및 리본 **1클릭 `HWP Editor` 전환** 구현, `upstream/main`(`402187ea2`) 병합과 `craft-i18n` 핀 갱신까지 모두 마치고 **`han-v1.2.0`** (`main` / `develop` @ `6538182ef`)을 동기화했습니다.
 
 1. 전체 구조 분석, P0 버그 5건 수정 및 `resvg` 피처 분리 (`6a36a7dfb`)
 2. HanWordCraft 듀얼(`H` + `W`) 앱 아이콘 제작 및 Windows 메타데이터 리브랜딩 (`22b418272`)
 3. Word → HWP/HWPX 직접 IR 역변환기 구현 및 Save As / Export / CLI 연동 (`b4bcae912`)
-4. 리본 탭 우측 1클릭 `HWP Editor` 전환 버튼 추가 및 `craft-i18n` 포함 릴리스 빌드 (`cde943a96`)
+4. 리본 탭 우측 1클릭 `HWP Editor` 전환 버튼 추가 (`cde943a96`)
+5. `upstream/main`(`402187ea2`) 병합 충돌 3건 해결, `craft-i18n` 핀(`78b1108e`) 갱신 및 릴리스 빌드 (`6538182ef`, `han-v1.2.0`)
 
 ---
 
@@ -52,10 +53,17 @@ tags: [hanwordcraft, WordCraft, Rust, egui, HWP, HWPX, rhwp, 개발일지]
   1. 머리글/바닥글 첨부 시 `para.text`에 `0x0010`을 중복 삽입해 첫 문단 앞 7글자가 잘리던 문제 → `rhwp` 계약(`para.controls.extend` + `align_ctrl_data_records()` + `char_count += 8`)에 맞춰 수정
   2. Word ↔ HWP 왕복마다 줄 간격이 1.2배 누적 증폭돼 페이지 수가 늘어나던 문제 → `Multiple`을 `m * 100.0`, `Exactly`/`AtLeast`를 `2 × HWPUNIT`으로 `style.rs`와 1:1 대칭화
 
-### 2-5. 1클릭 `HWP Editor` 전환 버튼 및 `craft-i18n` 릴리스 빌드 (`cde943a96`)
+### 2-5. 1클릭 `HWP Editor` 전환 버튼 (`cde943a96`)
 - 리본 탭 줄 우측(`댓글 | 편집 | 공유` 왼쪽 옆)에 **`HWP Editor`**(`ui.switchToHwp`) 버튼을 추가했습니다. HWP 네이티브 툴바 우측의 `표준 편집기` 버튼과 대칭으로 동작하며, 디스크 저장 없이 메모리에서 즉시 HWPX로 변환해 네이티브 HWP 모드로 전환합니다 (기존 `.docx` 경로는 해제해 덮어쓰기 방지).
 - `File › Save As`로 `.hwp`/`.hwpx` 저장 시에도 자동으로 네이티브 HWP 모드에 진입합니다 (`File › Export` 사본 저장은 기존 모드 유지).
-- 로컬 릴리스 빌드 시 `CRAFT_I18N_DIR`·`CRAFT_I18N_REQUIRED=1`을 함께 지정해 한국어(`ko`) 포함 **38개 언어 카탈로그**가 임베딩된 바이너리를 생성했습니다.
+
+### 2-6. `upstream/main` 병합 충돌 해결 및 `craft-i18n` 핀 갱신 (`6538182ef`, `han-v1.2.0`)
+- **`upstream/main`(`402187ea2`) 병합 충돌 3건 해결**:
+  - `.github/workflows/printing.yml`: 업스트림 `windows`/`macos` 잡 분리·`CRAFT_CACHE_UNITS`·`file_access::tests`를 유지하고, 양쪽 잡 `setup-command` 및 `lint-command`에 `sh scripts/setup-rhwp.sh`를 유지·추가
+  - `crates/ui-egui/src/backstage/new_page.rs`: `built_in_templates(ui, &cards, &source, false)` 호출을 유지하면서 `id == "hwp"` → `app.new_hwp_document()` 분기 보존
+  - `Cargo.lock`: `wordcraft-validate`에서 `rhwp`의 `cfb 0.17.0`과 구분되도록 `"cfb 0.15.0"`을 유지하고 `"chrono"` 추가 반영
+- **`..\craft-i18n` 핀 갱신**: `02f59568` → **`78b1108ea135f9f2d265067af068628deefe76e1`** (`craft-i18n.rev` 일치). `locales/ko/wordcraft.tsv` 충돌 정리 시 기존 `# HanWordCraft HWP native mode` 한국어 번역 및 신규 키(`HWP Editor`, `Hangul document (*.hwp/.hwpx)`, `Switched to HWP editor`) 보존.
+- **앞으로의 병합 전략**: 평소에는 정식 태그(`v0.x.y`) 기준으로 동기화하고, 급한 수정이 필요할 때만 예외적으로 `upstream/main`을 당겨오는 방향으로 정리했습니다.
 
 ---
 
@@ -63,20 +71,19 @@ tags: [hanwordcraft, WordCraft, Rust, egui, HWP, HWPX, rhwp, 개발일지]
 
 | 검증 항목 | 결과 |
 | --- | --- |
-| `cargo tree` (`hanwordcraft-hwp`, `wordcraft-cli`, `wasm32`) | 통과 (`resvg`/`skia-safe`/`rhwp` 기대대로 분리 확인) |
-| `cargo fmt --check` (`hanwordcraft-hwp`, `wordcraft-engine`, `wordcraft-ui-egui`, `wordcraft`) | 통과 |
+| `git diff --check` (충돌 파일 3개) · `cargo metadata --format-version 1 --locked` | 통과 |
+| `cargo check --locked -p wordcraft -p hanwordcraft-hwp -p wordcraft-validate` | 통과 |
+| `cargo fmt -p hanwordcraft-hwp -p wordcraft-ui-egui --check` | 통과 |
 | `cargo clippy --no-deps -p hanwordcraft-hwp` (`--no-default-features` / 기본 / `svg-raster`) | 통과 (경고 0) |
-| `cargo test -p hanwordcraft-hwp` (기본 / `--no-default-features`) | 통과 (`21 passed, 1 ignored` / `6 passed`, 스타일·목록·헤더 첫 문단 무결성·3회 연속 왕복 줄 간격 무드리프트 검증 포함) |
-| `wordcraft-ui-egui` 대상 테스트 | `hwp_editor` 신규 P0·전환 테스트, `save_types`(1/1), `file_dialogs`(58/58), `the_tab_strip_buttons_have_names`(1/1), `i18n::audit`(5/5) 통과 |
-| `cargo xtask layers` (20 crates) · `xtask assets` (438 files) | 통과 |
-| 릴리스 빌드 (`CRAFT_I18N_REQUIRED=1`, `WORDCRAFT_REQUIRE_WINRES=1`) | 성공 (`target/release/hanwordcraft.exe`, `276,158,464` bytes, `2026-12-31 09:15 KST`) |
+| `cargo test -p hanwordcraft-hwp` (기본 / `--no-default-features`) | 통과 (`21 passed, 1 ignored` / `6 passed`) |
+| `wordcraft-ui-egui` 대상 테스트 | `backstage::tests` + `hwp_editor` 전환 2건(`50/50`), `save_types`(1/1), `file_dialogs`(58/58), `the_tab_strip_buttons_have_names`(1/1), `i18n::audit`(5/5) 통과 |
+| `cargo xtask layers` (20 crates) · `xtask assets` (447 files) | 통과 |
+| 릴리스 빌드 (`CRAFT_I18N_REQUIRED=1`, `WORDCRAFT_REQUIRE_WINRES=1`) | 성공 (`target/release/hanwordcraft.exe`, `280,440,320` bytes, `2026-12-31 14:09 KST`, **47개 로캘** 임베딩) |
 | GUI 수동 확인 | `The Open Studio Handbook` Word ↔ HWP 1클릭 전환, 제목/표/목록/머리글 렌더링 및 한국어 UI 확인 완료 |
-
-- 미실행 항목: `wasm32-unknown-unknown` 실제 컴파일(`rustup` 타깃 미설치로 의존성 트리만 확인), 기존 `hard_link` 원자 교체 단위 테스트(Windows 샌드박스 권한 제약).
 
 ---
 
 ## 4. 다음 할 일
 
-- 로컬 `develop` 커밋 4건(`6a36a7dfb`, `22b418272`, `b4bcae912`, `cde943a96`) 원격 푸시 및 CI 확인
+- 다음 업스트림 동기화부터 정식 태그(`v0.23.0` 등) 기준으로 병합
 - P1 후속 과제 검토: `PageRasterWorker` 락 경합 완화, 바닥글 쪽번호 필드(`PAGE` → HWP `AutoNumber`) 변환 지원
